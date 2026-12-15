@@ -9,6 +9,14 @@ Reads XRechnung (UBL and CII) and ZUGFeRD 2 / Factur-X PDFs, checks them against
 
 It runs without network access, so invoices never leave your machine.
 
+## Use it from an AI assistant
+`mcp_server.py` is a small read-only MCP server with two tools, `list_invoices` and `check_invoice`. It only sees one folder.
+
+    docker build -f mcp.Dockerfile -t e-rechnung-mcp .
+    docker run --rm -i --network none -v "$PWD/test/samples:/invoices:ro" e-rechnung-mcp
+
+`test/mcp_e2e.py` talks to it like a real client and checks that files outside the folder are refused.
+
 ## Test
 `docker run --rm --network none -v "$PWD:/auftrag" e-rechnung python3 -m pytest -q -p no:cacheprovider test`
 
