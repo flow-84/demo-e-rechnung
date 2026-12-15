@@ -1,0 +1,18 @@
+{
+  "title": "E-Rechnung Validator",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "files": {
+      "title": "Invoices (XML or PDF)",
+      "type": "array",
+      "description": "Upload files or paste https links to XRechnung XML or ZUGFeRD / Factur-X PDF files, up to 20 MB each.",
+      "editor": "fileupload",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 500,
+      "prefill": ["https://raw.githubusercontent.com/flow-84/demo-e-rechnung/main/test/samples/MustangBeispiel20221026.pdf"]
+    }
+  },
+  "required": ["files"]
+}

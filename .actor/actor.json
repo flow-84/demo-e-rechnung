@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "e-rechnung-validator",
+  "title": "E-Rechnung Validator: XRechnung & ZUGFeRD to JSON",
+  "description": "Checks XRechnung and ZUGFeRD / Factur-X invoices against the EN 16931 and XRechnung rules and returns the invoice data as JSON, CSV or Excel.",
+  "version": "0.1",
+  "dockerfile": "./Dockerfile",
+  "dockerContextDir": "..",
+  "readme": "./README.md",
+  "input": "./input.json",
+  "defaultMemoryMbytes": 1024,
+  "storages": { "dataset": { "actorSpecification": 1, "views": { "overview": { "title": "Invoices",
+    "transformation": { "fields": ["file", "valid", "number", "date", "due_date", "seller", "buyer", "currency", "net", "tax", "gross", "errors", "warnings"] },
+    "display": { "component": "table" } } } } }
+}
