@@ -9,7 +9,6 @@
   "readme": "./README.md",
   "input": "./input.json",
   "defaultMemoryMbytes": 1024,
-  "storages": { "dataset": { "actorSpecification": 1, "views": { "overview": { "title": "Invoices",
-    "transformation": { "fields": ["file", "valid", "number", "date", "due_date", "seller", "buyer", "currency", "net", "tax", "gross", "errors", "warnings"] },
-    "display": { "component": "table" } } } } }
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" }
 }

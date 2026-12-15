@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Checked invoices",
+  "description": "One row per file: valid or not, the broken rules and the invoice data",
+  "properties": {
+    "invoices": {
+      "type": "string",
+      "title": "Invoices",
+      "description": "All results with line items",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

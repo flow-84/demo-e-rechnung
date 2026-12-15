@@ -1,0 +1,349 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "title": "File",
+        "description": "File name taken from the link",
+        "example": "invoice.xml"
+      },
+      "valid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Valid",
+        "description": "true: follows the rules. false: breaks a rule or could not be read. null: unclear, see warnings"
+      },
+      "profile": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Profile",
+        "description": "E-invoice profile named in the file"
+      },
+      "number": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Number",
+        "description": "Invoice number",
+        "example": "RE1001"
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Type",
+        "description": "Document type code, for example 380 for an invoice",
+        "example": "380"
+      },
+      "date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Date",
+        "description": "Invoice date",
+        "example": "2022-10-26"
+      },
+      "due_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Due date",
+        "description": "Payment due date"
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Currency",
+        "description": "Currency code",
+        "example": "EUR"
+      },
+      "seller": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Seller",
+        "description": "Name of the seller"
+      },
+      "seller_vat_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Seller VAT ID",
+        "description": "VAT ID of the seller"
+      },
+      "buyer": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Buyer",
+        "description": "Name of the buyer"
+      },
+      "net": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Net",
+        "description": "Total without tax, as text, exactly as written in the invoice"
+      },
+      "tax": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Tax",
+        "description": "Total tax, as text, exactly as written in the invoice"
+      },
+      "gross": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Gross",
+        "description": "Total with tax, as text, exactly as written in the invoice"
+      },
+      "payable": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Payable",
+        "description": "Amount due, as text, exactly as written in the invoice"
+      },
+      "iban": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "IBAN",
+        "description": "Bank account to pay to"
+      },
+      "lines": {
+        "type": "array",
+        "title": "Line items",
+        "description": "All invoice lines, empty when the file could not be read",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Line",
+              "description": "Line number"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Item",
+              "description": "Name of the item"
+            },
+            "quantity": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Quantity",
+              "description": "Quantity, as text, exactly as written in the invoice"
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Unit",
+              "description": "Unit code, for example H87 for pieces",
+              "example": "H87"
+            },
+            "price": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Price",
+              "description": "Price per unit, as text, exactly as written in the invoice"
+            },
+            "net": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Net",
+              "description": "Line total without tax, as text, exactly as written in the invoice"
+            },
+            "vat_rate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "VAT rate",
+              "description": "VAT rate in percent",
+              "example": "19.00"
+            }
+          }
+        }
+      },
+      "errors": {
+        "type": "array",
+        "title": "Errors",
+        "description": "Every broken rule, or the reason why the file could not be read",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Rule",
+              "description": "Rule number, empty when the message belongs to no rule",
+              "example": "BR-DE-15"
+            },
+            "text": {
+              "type": "string",
+              "title": "Text",
+              "description": "What the rule says"
+            }
+          },
+          "required": [
+            "rule",
+            "text"
+          ]
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "title": "Warnings",
+        "description": "Hints that do not make the invoice invalid",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rule": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "title": "Rule",
+              "description": "Rule number, empty when the message belongs to no rule",
+              "example": "BR-DE-15"
+            },
+            "text": {
+              "type": "string",
+              "title": "Text",
+              "description": "What the rule says"
+            }
+          },
+          "required": [
+            "rule",
+            "text"
+          ]
+        }
+      }
+    },
+    "required": [
+      "file",
+      "valid",
+      "lines",
+      "errors",
+      "warnings"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Invoices",
+      "transformation": {
+        "fields": [
+          "file",
+          "valid",
+          "number",
+          "date",
+          "due_date",
+          "seller",
+          "buyer",
+          "currency",
+          "net",
+          "tax",
+          "gross",
+          "errors",
+          "warnings"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "file": {
+            "label": "File",
+            "format": "text"
+          },
+          "valid": {
+            "label": "Valid",
+            "format": "boolean"
+          },
+          "number": {
+            "label": "Number",
+            "format": "text"
+          },
+          "date": {
+            "label": "Date",
+            "format": "text"
+          },
+          "due_date": {
+            "label": "Due date",
+            "format": "text"
+          },
+          "seller": {
+            "label": "Seller",
+            "format": "text"
+          },
+          "buyer": {
+            "label": "Buyer",
+            "format": "text"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "net": {
+            "label": "Net",
+            "format": "text"
+          },
+          "tax": {
+            "label": "Tax",
+            "format": "text"
+          },
+          "gross": {
+            "label": "Gross",
+            "format": "text"
+          },
+          "errors": {
+            "label": "Errors",
+            "format": "array"
+          },
+          "warnings": {
+            "label": "Warnings",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

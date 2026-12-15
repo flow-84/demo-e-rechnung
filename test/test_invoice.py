@@ -113,3 +113,28 @@ def test_actor_stops_at_spending_limit():
             b.write(a.read())
     asyncio.run(actor.process(["https://x/a.xml", "https://x/b.xml"], push, lambda t: None, fetch))
     assert len(calls) == 1
+
+
+def test_every_row_fits_the_apify_dataset_schema():
+    # Apify refuses the whole row when it does not fit
+    import asyncio, json, actor, jsonschema
+    with open(os.path.join(HERE, "..", ".actor", "dataset_schema.json"), encoding="utf-8") as f:
+        schema = json.load(f)
+    fields = schema["fields"]
+    samples = [UBL, CII, PDF, PLAIN, S + "/05.01a-INVOICE_ubl.xml"]
+    files = {f"https://x/{i}": p for i, p in enumerate(samples)}
+    rows = []
+
+    async def push(row, paid):
+        rows.append(row)
+        return True
+
+    def fetch(url, path):
+        with open(files[url], "rb") as a, open(path, "wb") as b:
+            b.write(a.read())
+    asyncio.run(actor.process([*files, "http://x/c.xml"], push, lambda t: None, fetch))
+    assert len(rows) == 6
+    for row in rows:
+        jsonschema.Draft7Validator(fields).validate(row)
+        assert set(row) <= set(fields["properties"])
+    assert set(schema["views"]["overview"]["transformation"]["fields"]) <= set(fields["properties"])
